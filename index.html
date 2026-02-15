@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rincón de Amigurumis | RinconDeAmigurumis.com</title>
+  <meta name="description" content="Rincón de Amigurumis: amigurumis hechos a mano con amor. Galería, pedidos personalizados y blog para amantes del crochet." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Subtle pastel 80s vibe background */
+    .bg-pastel {
+      background:
+        radial-gradient(1100px 800px at 15% 10%, rgba(255,182,217,0.55), transparent 60%),
+        radial-gradient(900px 700px at 85% 15%, rgba(191,231,255,0.55), transparent 55%),
+        radial-gradient(1000px 800px at 50% 90%, rgba(230,214,255,0.55), transparent 60%),
+        linear-gradient(180deg, rgba(255,248,243,1) 0%, rgba(255,248,243,1) 100%);
+    }
+    .soft-grid {
+      background-image:
+        linear-gradient(to right, rgba(111,75,163,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(111,75,163,0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.9), rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.0) 75%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.9), rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.0) 75%);
+    }
+    .card {
+      border: 1px solid rgba(111,75,163,0.12);
+      box-shadow: 0 12px 35px rgba(111,75,163,0.10);
+    }
+    .btn {
+      transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(111,75,163,0.18); }
+    .pill {
+      border: 1px solid rgba(111,75,163,0.18);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .focus-ring:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(191,231,255,0.65);
+      border-color: rgba(111,75,163,0.35);
+    }
+  </style>
+</head>
+
+<body class="bg-pastel text-slate-800">
+  <!-- Background grid overlay -->
+  <div class="pointer-events-none fixed inset-0 soft-grid"></div>
+
+  <!-- Sticky Nav -->
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mt-3 pill rounded-2xl card">
+        <div class="flex items-center justify-between px-4 py-3">
+          <a href="#inicio" class="flex items-center gap-3">
+            <!-- Replace src with your final logo path when you host it -->
+            <div class="h-10 w-10 rounded-xl bg-white/70 flex items-center justify-center border border-purple-200 overflow-hidden">
+              <span class="text-purple-700 font-bold">RA</span>
+            </div>
+            <div class="leading-tight">
+              <div class="font-extrabold text-purple-800 tracking-tight" data-es="Rincón de Amigurumis" data-en="Amigurumi Corner">Rincón de Amigurumis</div>
+              <div class="text-xs text-slate-600" data-es="Hecho a mano · Pasteles 80s · México" data-en="Handmade · 80s Pastels · Mexico">Hecho a mano · Pasteles 80s · México</div>
+            </div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-5 text-sm">
+            <a class="hover:text-purple-800" href="#inicio" data-es="Inicio" data-en="Home">Inicio</a>
+            <a class="hover:text-purple-800" href="#galeria" data-es="Galería" data-en="Gallery">Galería</a>
+            <a class="hover:text-purple-800" href="#pedidos" data-es="Pedidos" data-en="Custom Orders">Pedidos</a>
+            <a class="hover:text-purple-800" href="#sobre" data-es="Sobre" data-en="About">Sobre</a>
+            <a class="hover:text-purple-800" href="#blog" data-es="Blog" data-en="Blog">Blog</a>
+            <a class="hover:text-purple-800" href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <!-- Language toggle -->
+            <div class="flex items-center rounded-xl overflow-hidden border border-purple-200 bg-white/60">
+              <button id="langES" class="px-3 py-2 text-sm font-semibold text-purple-800 bg-white/70" type="button">ES</button>
+              <button id="langEN" class="px-3 py-2 text-sm font-semibold text-slate-700" type="button">EN</button>
+            </div>
+
+            <!-- Currency toggle -->
+            <div class="flex items-center rounded-xl overflow-hidden border border-purple-200 bg-white/60">
+              <button id="curMXN" class="px-3 py-2 text-sm font-semibold text-purple-800 bg-white/70" type="button">MXN</button>
+              <button id="curUSD" class="px-3 py-2 text-sm font-semibold text-slate-700" type="button">USD</button>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden px-3 py-2 rounded-xl border border-purple-200 bg-white/60 text-sm font-semibold" type="button" aria-expanded="false">
+              <span data-es="Menú" data-en="Menu">Menú</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden border-t border-purple-200/60 px-4 py-3 md:hidden">
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <a class="hover:text-purple-800" href="#inicio" data-es="Inicio" data-en="Home">Inicio</a>
+            <a class="hover:text-purple-800" href="#galeria" data-es="Galería" data-en="Gallery">Galería</a>
+            <a class="hover:text-purple-800" href="#pedidos" data-es="Pedidos" data-en="Custom Orders">Pedidos</a>
+            <a class="hover:text-purple-800" href="#sobre" data-es="Sobre" data-en="About">Sobre</a>
+            <a class="hover:text-purple-800" href="#blog" data-es="Blog" data-en="Blog">Blog</a>
+            <a class="hover:text-purple-800" href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="inicio" class="mx-auto max-w-6xl px-4 pt-10 pb-14">
+    <section class="grid lg:grid-cols-2 gap-8 items-center">
+      <div class="card rounded-3xl bg-white/70 backdrop-blur-xl p-7 md:p-9">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-purple-200 bg-white/70 text-xs font-semibold text-purple-800">
+          <span data-es="Más de 125 amigurumis hechos a mano" data-en="125+ handmade amigurumis">Más de 125 amigurumis hechos a mano</span>
+          <span class="text-slate-500">•</span>
+          <span data-es="Pedidos personalizados" data-en="Custom orders">Pedidos personalizados</span>
+        </div>
+
+        <h1 class="mt-4 text-3xl md:text-4xl font-black tracking-tight text-purple-900">
+          <span data-es="Donde cada amigurumi nace con amor" data-en="Where every amigurumi is made with love">Donde cada amigurumi nace con amor</span>
+        </h1>
+
+        <p class="mt-3 text-slate-700 leading-relaxed">
+          <span data-es="Bienvenidos a un rincón acogedor de amigurumis únicos, tejidos con detalle, cariño y vibra pastel 80s."
+                data-en="Welcome to a cozy corner of unique amigurumis, crafted with detail, care, and vibrant 80s pastel vibes.">
+            Bienvenidos a un rincón acogedor de amigurumis únicos, tejidos con detalle, cariño y vibra pastel 80s.
+          </span>
+        </p>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="#pedidos" class="btn inline-flex items-center justify-center rounded-2xl px-5 py-3 font-bold text-white bg-purple-700 hover:bg-purple-800">
+            <span data-es="Solicitar Pedido" data-en="Request a Custom Order">Solicitar Pedido</span>
+          </a>
+          <a href="#galeria" class="btn inline-flex items-center justify-center rounded-2xl px-5 py-3 font-bold text-purple-800 bg-white/80 border border-purple-200 hover:bg-white">
+            <span data-es="Ver Galería" data-en="View Gallery">Ver Galería</span>
+          </a>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-3 text-sm">
+          <div class="rounded-2xl bg-white/70 border border-purple-200 p-4">
+            <div class="font-extrabold text-purple-900" data-es="Hecho a Mano" data-en="Handmade">Hecho a Mano</div>
+            <div class="text-slate-600" data-es="Cada pieza es única" data-en="Each piece is unique">Cada pieza es única</div>
+          </div>
+          <div class="rounded-2xl bg-white/70 border border-purple-200 p-4">
+            <div class="font-extrabold text-purple-900" data-es="Detalle Real" data-en="True Detail">Detalle Real</div>
+            <div class="text-slate-600" data-es="Puntadas cuidadas" data-en="Careful stitches">Puntadas cuidadas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right hero card -->
+      <div class="card rounded-3xl bg-white/70 backdrop-blur-xl p-7 md:p-9">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-xl md:text-2xl font-black text-purple-900" data-es="Tu Pedido, A Tu Estilo" data-en="Your Order, Your Style">Tu Pedido, A Tu Estilo</h2>
+            <p class="mt-2 text-slate-700" data-es="Cuéntanos tu idea y te respondemos con disponibilidad y detalles."
+               data-en="Tell us your idea and we’ll reply with availability and details.">
+              Cuéntanos tu idea y te respondemos con disponibilidad y detalles.
+            </p>
+          </div>
+          <div class="text-xs text-slate-600 rounded-xl border border-purple-200 bg-white/70 px-3 py-2">
+            <span data-es="Moneda" data-en="Currency">Moneda</span>: <span id="currencyLabel" class="font-bold text-purple-800">MXN</span>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-purple-200 bg-gradient-to-br from-pink-200/70 via-blue-200/60 to-purple-200/70 p-5">
+          <div class="flex items-center gap-3">
+            <div class="h-12 w-12 rounded-2xl bg-white/80 border border-purple-200 flex items-center justify-center">
+              <span class="text-2xl">🧸</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-purple-900" data-es="Pedido Personalizado" data-en="Custom Order">Pedido Personalizado</div>
+              <div class="text-sm text-slate-700" data-es="Incluye opción para subir imagen" data-en="Includes optional image upload">
+                Incluye opción para subir imagen
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+            <div class="rounded-2xl bg-white/75 border border-purple-200 p-4">
+              <div class="font-bold text-purple-900" data-es="Tamaño" data-en="Size">Tamaño</div>
+              <div class="text-slate-700" data-es="Pequeño / Mediano / Grande" data-en="Small / Medium / Large">Pequeño / Mediano / Grande</div>
+            </div>
+            <div class="rounded-2xl bg-white/75 border border-purple-200 p-4">
+              <div class="font-bold text-purple-900" data-es="Colores" data-en="Colors">Colores</div>
+              <div class="text-slate-700" data-es="Pasteles vibrantes" data-en="Vibrant pastels">Pasteles vibrantes</div>
+            </div>
+          </div>
+
+          <a href="#pedidos" class="btn mt-5 inline-flex w-full items-center justify-center rounded-2xl px-5 py-3 font-bold text-white bg-purple-700 hover:bg-purple-800">
+            <span data-es="Empezar Pedido" data-en="Start Order">Empezar Pedido</span>
+          </a>
+          <p class="mt-3 text-xs text-slate-600" data-es="* Los precios se confirmarán según diseño, tamaño y detalles."
+             data-en="* Prices will be confirmed based on design, size, and details.">
+            * Los precios se confirmarán según diseño, tamaño y detalles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="galeria" class="mt-14">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-black text-purple-900" data-es="Galería" data-en="Gallery">Galería</h2>
+          <p class="mt-2 text-slate-700" data-es="20 creaciones para inspirarte. (Puedes reemplazar imágenes cuando gustes.)"
+             data-en="20 creations to inspire you. (Replace images anytime.)">
+            20 creaciones para inspirarte. (Puedes reemplazar imágenes cuando gustes.)
+          </p>
+        </div>
+        <a href="#pedidos" class="hidden sm:inline-flex btn rounded-2xl px-4 py-2 font-bold bg-white/80 border border-purple-200 text-purple-800 hover:bg-white">
+          <span data-es="Quiero uno similar" data-en="I want something similar">Quiero uno similar</span>
+        </a>
+      </div>
+
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 20 placeholder cards -->
+        <!-- Tip: Replace each placeholder with real images and names later -->
+        <script>
+          // Inject 20 gallery items without needing a build step
+          const galleryItems = Array.from({ length: 20 }).map((_, i) => ({
+            nameES: `Amigurumi #${i + 1}`,
+            nameEN: `Amigurumi #${i + 1}`,
+            descES: "Hecho a mano con detalle y cariño.",
+            descEN: "Handmade with detail and care."
+          }));
+        </script>
+        <div id="galleryGrid" class="contents"></div>
+      </div>
+    </section>
+
+    <!-- Custom Orders -->
+    <section id="pedidos" class="mt-14">
+      <div class="card rounded-3xl bg-white/70 backdrop-blur-xl p-7 md:p-9">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-black text-purple-900" data-es="Pedido Personalizado" data-en="Custom Order Request">Pedido Personalizado</h2>
+            <p class="mt-2 text-slate-700" data-es="Llena este formulario y te contactaremos con disponibilidad, detalles y el siguiente paso."
+               data-en="Fill this form and we’ll reach out with availability, details, and next steps.">
+              Llena este formulario y te contactaremos con disponibilidad, detalles y el siguiente paso.
+            </p>
+          </div>
+          <div class="text-xs text-slate-600 rounded-xl border border-purple-200 bg-white/70 px-3 py-2">
+            <span data-es="Estado" data-en="Status">Estado</span>: <span id="orderStatus" class="font-bold text-purple-800" data-es="Listo" data-en="Ready">Listo</span>
+          </div>
+        </div>
+
+        <form id="orderForm" class="mt-7 grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Nombre" data-en="Name">Nombre</label>
+            <input class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="name" required />
+          </div>
+
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Correo" data-en="Email">Correo</label>
+            <input type="email" class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="email" required />
+          </div>
+
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Tipo de personaje" data-en="Character Type">Tipo de personaje</label>
+            <input class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="characterType" placeholder="Ej: osito, conejito, personaje, etc." />
+          </div>
+
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Colores deseados" data-en="Preferred Colors">Colores deseados</label>
+            <input class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="colors" placeholder="Ej: rosa pastel, lila, azul bebé..." />
+          </div>
+
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Tamaño" data-en="Size">Tamaño</label>
+            <select class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="size">
+              <option value="pequeno" data-es="Pequeño" data-en="Small">Pequeño</option>
+              <option value="mediano" data-es="Mediano" data-en="Medium">Mediano</option>
+              <option value="grande" data-es="Grande" data-en="Large">Grande</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Fecha ideal" data-en="Ideal Date">Fecha ideal</label>
+            <input type="date" class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="idealDate" />
+          </div>
+
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Presupuesto aproximado (opcional)" data-en="Approx. Budget (optional)">Presupuesto aproximado (opcional)</label>
+            <input class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="budget" placeholder="Ej: $500 - $900" />
+            <p class="mt-1 text-xs text-slate-600" data-es="* Puedes escribir en MXN o USD. (Aún no mostramos precios fijos.)"
+               data-en="* You may write MXN or USD. (No fixed prices shown yet.)">
+              * Puedes escribir en MXN o USD. (Aún no mostramos precios fijos.)
+            </p>
+          </div>
+
+          <div>
+            <label class="text-sm font-bold text-slate-700" data-es="Subir imagen (opcional)" data-en="Upload Image (optional)">Subir imagen (opcional)</label>
+            <input type="file" accept="image/*" class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="referenceImage" />
+            <p class="mt-1 text-xs text-slate-600" data-es="* El archivo se registra; para subirlo realmente se requiere backend (podemos hacerlo después)."
+               data-en="* File name is recorded; real upload needs a backend (we can add later).">
+              * El archivo se registra; para subirlo realmente se requiere backend (podemos hacerlo después).
+            </p>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-sm font-bold text-slate-700" data-es="Mensaje" data-en="Message">Mensaje</label>
+            <textarea class="mt-1 w-full rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="message" rows="4" placeholder="Cuéntanos tu idea con detalles..."></textarea>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            <button class="btn rounded-2xl px-6 py-3 font-black text-white bg-purple-700 hover:bg-purple-800" type="submit">
+              <span data-es="Enviar Pedido" data-en="Send Request">Enviar Pedido</span>
+            </button>
+            <div class="text-sm text-slate-700">
+              <span data-es="Preferencia de moneda:" data-en="Currency preference:">Preferencia de moneda:</span>
+              <span class="font-extrabold text-purple-800" id="formCurrency">MXN</span>
+            </div>
+          </div>
+        </form>
+
+        <div id="orderSuccess" class="hidden mt-6 rounded-3xl border border-green-200 bg-green-50 p-5">
+          <div class="font-extrabold text-green-900" data-es="¡Listo! Recibimos tu pedido 🎉" data-en="All set! We received your request 🎉">¡Listo! Recibimos tu pedido 🎉</div>
+          <p class="mt-1 text-green-800" data-es="Te contactaremos pronto con disponibilidad y el siguiente paso."
+             data-en="We’ll contact you soon with availability and next steps.">
+            Te contactaremos pronto con disponibilidad y el siguiente paso.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="sobre" class="mt-14">
+      <div class="card rounded-3xl bg-white/70 backdrop-blur-xl p-7 md:p-9">
+        <h2 class="text-2xl md:text-3xl font-black text-purple-900" data-es="Detrás del Hilo" data-en="Behind the Yarn">Detrás del Hilo</h2>
+        <p class="mt-3 text-slate-700 leading-relaxed"
+           data-es="Rincón de Amigurumis nació para crear muñequitos tejidos que se sienten como un abrazo: tiernos, detallados y hechos con cariño. Cada pieza se trabaja con paciencia y organización para lograr un acabado limpio, bonito y duradero."
+           data-en="Rincón de Amigurumis was born to create crocheted little companions that feel like a hug: cute, detailed, and made with care. Each piece is crafted with patience and an organized process for a clean, beautiful, lasting finish.">
+          Rincón de Amigurumis nació para crear muñequitos tejidos que se sienten como un abrazo: tiernos, detallados y hechos con cariño. Cada pieza se trabaja con paciencia y organización para lograr un acabado limpio, bonito y duradero.
+        </p>
+
+        <div class="mt-6 grid md:grid-cols-3 gap-4">
+          <div class="rounded-3xl bg-white/75 border border-purple-200 p-5">
+            <div class="text-2xl">🧵</div>
+            <div class="mt-2 font-extrabold text-purple-900" data-es="Detalle Perfeccionista" data-en="Perfectionist Detail">Detalle Perfeccionista</div>
+            <div class="mt-1 text-slate-700" data-es="Puntadas cuidadas, acabados limpios." data-en="Careful stitches, clean finishes.">Puntadas cuidadas, acabados limpios.</div>
+          </div>
+          <div class="rounded-3xl bg-white/75 border border-purple-200 p-5">
+            <div class="text-2xl">🎀</div>
+            <div class="mt-2 font-extrabold text-purple-900" data-es="Femenino y Dulce" data-en="Feminine & Sweet">Femenino y Dulce</div>
+            <div class="mt-1 text-slate-700" data-es="Estilo pastel vibrante con corazón." data-en="Vibrant pastel style with heart.">Estilo pastel vibrante con corazón.</div>
+          </div>
+          <div class="rounded-3xl bg-white/75 border border-purple-200 p-5">
+            <div class="text-2xl">🏡</div>
+            <div class="mt-2 font-extrabold text-purple-900" data-es="Cozy y Hogareño" data-en="Cozy & Homey">Cozy y Hogareño</div>
+            <div class="mt-1 text-slate-700" data-es="Un rincón que te da la bienvenida." data-en="A corner that welcomes you.">Un rincón que te da la bienvenida.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="mt-14">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-black text-purple-900" data-es="Blog" data-en="Blog">Blog</h2>
+          <p class="mt-2 text-slate-700" data-es="Ideas, guías y tips para amantes del amigurumi. (1–2 posts por semana = SEO beast.)"
+             data-en="Ideas, guides, and tips for amigurumi lovers. (1–2 posts/week = SEO beast.)">
+            Ideas, guías y tips para amantes del amigurumi. (1–2 posts por semana = SEO beast.)
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button class="blogFilter btn rounded-2xl px-4 py-2 font-bold bg-white/80 border border-purple-200 text-purple-800 hover:bg-white" data-filter="all" type="button">
+          <span data-es="Todo" data-en="All">Todo</span>
+        </button>
+        <button class="blogFilter btn rounded-2xl px-4 py-2 font-bold bg-white/80 border border-purple-200 text-purple-800 hover:bg-white" data-filter="principiantes" type="button">
+          <span data-es="Principiantes" data-en="Beginners">Principiantes</span>
+        </button>
+        <button class="blogFilter btn rounded-2xl px-4 py-2 font-bold bg-white/80 border border-purple-200 text-purple-800 hover:bg-white" data-filter="cuidado" type="button">
+          <span data-es="Cuidado" data-en="Care">Cuidado</span>
+        </button>
+        <button class="blogFilter btn rounded-2xl px-4 py-2 font-bold bg-white/80 border border-purple-200 text-purple-800 hover:bg-white" data-filter="regalos" type="button">
+          <span data-es="Ideas de Regalo" data-en="Gift Ideas">Ideas de Regalo</span>
+        </button>
+        <button class="blogFilter btn rounded-2xl px-4 py-2 font-bold bg-white/80 border border-purple-200 text-purple-800 hover:bg-white" data-filter="inspiracion" type="button">
+          <span data-es="Inspiración" data-en="Inspiration">Inspiración</span>
+        </button>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 6 starter blog cards -->
+        <article class="blogCard card rounded-3xl bg-white/70 backdrop-blur-xl p-6" data-cat="principiantes">
+          <div class="text-xs font-bold text-purple-800" data-es="Principiantes" data-en="Beginners">Principiantes</div>
+          <h3 class="mt-2 font-black text-purple-900 text-lg" data-es="¿Qué es un amigurumi? Guía rápida" data-en="What is an amigurumi? Quick guide">¿Qué es un amigurumi? Guía rápida</h3>
+          <p class="mt-2 text-slate-700" data-es="Explicación sencilla + por qué a todos nos encantan estos muñequitos tejidos."
+             data-en="A simple explanation + why we all love these crocheted cuties.">
+            Explicación sencilla + por qué a todos nos encantan estos muñequitos tejidos.
+          </p>
+        </article>
+
+        <article class="blogCard card rounded-3xl bg-white/70 backdrop-blur-xl p-6" data-cat="cuidado">
+          <div class="text-xs font-bold text-purple-800" data-es="Cuidado" data-en="Care">Cuidado</div>
+          <h3 class="mt-2 font-black text-purple-900 text-lg" data-es="Cómo cuidar tu amigurumi sin dañarlo" data-en="How to care for your amigurumi">Cómo cuidar tu amigurumi sin dañarlo</h3>
+          <p class="mt-2 text-slate-700" data-es="Tips de limpieza y mantenimiento para que dure bonito por años."
+             data-en="Cleaning and care tips so it stays cute for years.">
+            Tips de limpieza y mantenimiento para que dure bonito por años.
+          </p>
+        </article>
+
+        <article class="blogCard card rounded-3xl bg-white/70 backdrop-blur-xl p-6" data-cat="regalos">
+          <div class="text-xs font-bold text-purple-800" data-es="Ideas de Regalo" data-en="Gift Ideas">Ideas de Regalo</div>
+          <h3 class="mt-2 font-black text-purple-900 text-lg" data-es="Regalos hechos a mano que enamoran" data-en="Handmade gifts people love">Regalos hechos a mano que enamoran</h3>
+          <p class="mt-2 text-slate-700" data-es="Ideas para mamás, niñas y fechas especiales con toque artesanal."
+             data-en="Gift ideas for moms, teens, and special moments—artisan style.">
+            Ideas para mamás, niñas y fechas especiales con toque artesanal.
+          </p>
+        </article>
+
+        <article class="blogCard card rounded-3xl bg-white/70 backdrop-blur-xl p-6" data-cat="principiantes">
+          <div class="text-xs font-bold text-purple-800" data-es="Principiantes" data-en="Beginners">Principiantes</div>
+          <h3 class="mt-2 font-black text-purple-900 text-lg" data-es="Materiales básicos para empezar en amigurumi" data-en="Basic materials to start">Materiales básicos para empezar en amigurumi</h3>
+          <p class="mt-2 text-slate-700" data-es="Lista simple y práctica para principiantes (sin complicarte)."
+             data-en="A simple, practical beginner list (no overwhelm).">
+            Lista simple y práctica para principiantes (sin complicarte).
+          </p>
+        </article>
+
+        <article class="blogCard card rounded-3xl bg-white/70 backdrop-blur-xl p-6" data-cat="inspiracion">
+          <div class="text-xs font-bold text-purple-800" data-es="Inspiración" data-en="Inspiration">Inspiración</div>
+          <h3 class="mt-2 font-black text-purple-900 text-lg" data-es="Cómo elegir colores pasteles que combinen" data-en="Choosing pastel colors that match">Cómo elegir colores pasteles que combinen</h3>
+          <p class="mt-2 text-slate-700" data-es="Combinaciones 80s suaves para que tu diseño se vea increíble."
+             data-en="Soft 80s combos to make your design look amazing.">
+            Combinaciones 80s suaves para que tu diseño se vea increíble.
+          </p>
+        </article>
+
+        <article class="blogCard card rounded-3xl bg-white/70 backdrop-blur-xl p-6" data-cat="cuidado">
+          <div class="text-xs font-bold text-purple-800" data-es="Cuidado" data-en="Care">Cuidado</div>
+          <h3 class="mt-2 font-black text-purple-900 text-lg" data-es="¿Por qué un amigurumi es un regalo especial?" data-en="Why amigurumi makes a special gift">¿Por qué un amigurumi es un regalo especial?</h3>
+          <p class="mt-2 text-slate-700" data-es="Emoción, recuerdo y detalle: lo artesanal se siente distinto."
+             data-en="Emotion, memory, and detail: handmade feels different.">
+            Emoción, recuerdo y detalle: lo artesanal se siente distinto.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="mt-14">
+      <div class="card rounded-3xl bg-white/70 backdrop-blur-xl p-7 md:p-9">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-black text-purple-900" data-es="Únete al Rincón" data-en="Join the Corner">Únete al Rincón</h2>
+            <p class="mt-2 text-slate-700" data-es="Recibe novedades, ideas y nuevas creaciones. Nada de spam — puro amor tejido."
+               data-en="Get updates, ideas, and new creations. No spam — just crocheted love.">
+              Recibe novedades, ideas y nuevas creaciones. Nada de spam — puro amor tejido.
+            </p>
+          </div>
+          <form id="newsletterForm" class="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
+            <input type="email" required class="w-full sm:w-80 rounded-2xl border border-purple-200 bg-white/80 px-4 py-3 focus-ring" name="newsletterEmail" placeholder="tu@email.com" />
+            <button class="btn rounded-2xl px-6 py-3 font-black text-white bg-purple-700 hover:bg-purple-800" type="submit">
+              <span data-es="Recibir Novedades" data-en="Get Updates">Recibir Novedades</span>
+            </button>
+          </form>
+        </div>
+        <div id="newsletterSuccess" class="hidden mt-4 rounded-3xl border border-green-200 bg-green-50 p-4 text-green-900 font-bold"
+             data-es="¡Gracias! Te agregamos a la lista 🎉" data-en="Thanks! You’re on the list 🎉">
+          ¡Gracias! Te agregamos a la lista 🎉
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="mt-14 pb-16">
+      <div class="card rounded-3xl bg-white/70 backdrop-blur-xl p-7 md:p-9">
+        <h2 class="text-2xl md:text-3xl font-black text-purple-900" data-es="Contacto" data-en="Contact">Contacto</h2>
+        <p class="mt-2 text-slate-700" data-es="¿Dudas? Escríbenos y te respondemos pronto." data-en="Questions? Message us and we’ll reply soon.">
+          ¿Dudas? Escríbenos y te respondemos pronto.
+        </p>
+        <div class="mt-5 grid md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-3xl bg-white/75 border border-purple-200 p-5">
+            <div class="font-extrabold text-purple-900">Email</div>
+            <div class="text-slate-700">hola@rincondeamigurumis.com</div>
+            <div class="text-xs text-slate-600 mt-1" data-es="(Cámbialo por el real)" data-en="(Replace with real one)">(Cámbialo por el real)</div>
+          </div>
+          <div class="rounded-3xl bg-white/75 border border-purple-200 p-5">
+            <div class="font-extrabold text-purple-900" data-es="Redes" data-en="Social">Redes</div>
+            <div class="text-slate-700" data-es="Instagram: @rincondeamigurumis" data-en="Instagram: @rincondeamigurumis">Instagram: @rincondeamigurumis</div>
+            <div class="text-xs text-slate-600 mt-1" data-es="(Placeholder)" data-en="(Placeholder)">(Placeholder)</div>
+          </div>
+          <div class="rounded-3xl bg-white/75 border border-purple-200 p-5">
+            <div class="font-extrabold text-purple-900" data-es="Moneda" data-en="Currency">Moneda</div>
+            <div class="text-slate-700" data-es="MXN (México) / USD (visitantes)" data-en="MXN (Mexico) / USD (visitors)">MXN (México) / USD (visitantes)</div>
+            <div class="text-xs text-slate-600 mt-1" data-es="(Lista para precios futuros)" data-en="(Ready for future pricing)">(Lista para precios futuros)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-purple-200/60 bg-white/40">
+    <div class="mx-auto max-w-6xl px-4 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="text-sm text-slate-700">
+        <div class="font-extrabold text-purple-900">Rincón de Amigurumis</div>
+        <div>© <span id="year"></span> RinconDeAmigurumis.com</div>
+      </div>
+      <div class="text-sm text-slate-700" data-es="Hecho con amor y puntadas bien hechas 🧵" data-en="Made with love and neat stitches 🧵">
+        Hecho con amor y puntadas bien hechas 🧵
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== State ======
+    let currentLang = localStorage.getItem("rda_lang") || "es";
+    let currentCurrency = localStorage.getItem("rda_currency") || "MXN";
+
+    // Currency toggle is “prepared” for future pricing
+    const exchangeRate = 17.2; // Future use: MXN per USD
+
+    // ====== Helpers ======
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("rda_lang", lang);
+
+      document.querySelectorAll("[data-es][data-en]").forEach(el => {
+        el.textContent = (lang === "es") ? el.getAttribute("data-es") : el.getAttribute("data-en");
+      });
+
+      document.documentElement.lang = lang;
+
+      // Toggle button styles
+      const esBtn = document.getElementById("langES");
+      const enBtn = document.getElementById("langEN");
+      if (lang === "es") {
+        esBtn.classList.add("bg-white/70", "text-purple-800");
+        enBtn.classList.remove("bg-white/70", "text-purple-800");
+        enBtn.classList.add("text-slate-700");
+      } else {
+        enBtn.classList.add("bg-white/70", "text-purple-800");
+        esBtn.classList.remove("bg-white/70", "text-purple-800");
+        esBtn.classList.add("text-slate-700");
+      }
+    }
+
+    function setCurrency(cur) {
+      currentCurrency = cur;
+      localStorage.setItem("rda_currency", cur);
+      document.getElementById("currencyLabel").textContent = cur;
+      document.getElementById("formCurrency").textContent = cur;
+
+      // Toggle button styles
+      const mxnBtn = document.getElementById("curMXN");
+      const usdBtn = document.getElementById("curUSD");
+      if (cur === "MXN") {
+        mxnBtn.classList.add("bg-white/70", "text-purple-800");
+        usdBtn.classList.remove("bg-white/70", "text-purple-800");
+        usdBtn.classList.add("text-slate-700");
+      } else {
+        usdBtn.classList.add("bg-white/70", "text-purple-800");
+        mxnBtn.classList.remove("bg-white/70", "text-purple-800");
+        mxnBtn.classList.add("text-slate-700");
+      }
+
+      // Note: prices are not shown yet. This is future-ready.
+      // When you add prices, you’ll store base MXN and display USD via exchangeRate.
+    }
+
+    // ====== Gallery render ======
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = "";
+
+      galleryItems.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = "card rounded-3xl bg-white/70 backdrop-blur-xl overflow-hidden";
+
+        // Simple placeholder “image” block (replace with <img> later)
+        const img = document.createElement("div");
+        img.className = "h-40 bg-gradient-to-br from-pink-200/80 via-blue-200/70 to-purple-200/80 border-b border-purple-200 flex items-center justify-center";
+        img.innerHTML = `<span class="text-4xl">🧸</span>`;
+
+        const body = document.createElement("div");
+        body.className = "p-5";
+
+        const h = document.createElement("div");
+        h.className = "font-extrabold text-purple-900";
+        h.setAttribute("data-es", item.nameES);
+        h.setAttribute("data-en", item.nameEN);
+        h.textContent = (currentLang === "es") ? item.nameES : item.nameEN;
+
+        const p = document.createElement("div");
+        p.className = "mt-1 text-sm text-slate-700";
+        p.setAttribute("data-es", item.descES);
+        p.setAttribute("data-en", item.descEN);
+        p.textContent = (currentLang === "es") ? item.descES : item.descEN;
+
+        const btn = document.createElement("a");
+        btn.href = "#pedidos";
+        btn.className = "btn mt-4 inline-flex w-full items-center justify-center rounded-2xl px-4 py-2 font-bold bg-white/80 border border-purple-200 text-purple-800 hover:bg-white";
+        btn.setAttribute("data-es", "Quiero uno similar");
+        btn.setAttribute("data-en", "I want something similar");
+        btn.textContent = (currentLang === "es") ? "Quiero uno similar" : "I want something similar";
+
+        body.appendChild(h);
+        body.appendChild(p);
+        body.appendChild(btn);
+
+        card.appendChild(img);
+        card.appendChild(body);
+
+        grid.appendChild(card);
+      });
+    }
+
+    // ====== Blog filter ======
+    function setupBlogFilters() {
+      const buttons = document.querySelectorAll(".blogFilter");
+      const cards = document.querySelectorAll(".blogCard");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const f = btn.dataset.filter;
+          cards.forEach(c => {
+            c.style.display = (f === "all" || c.dataset.cat === f) ? "" : "none";
+          });
+        });
+      });
+    }
+
+    // ====== Mobile menu ======
+    function setupMobileMenu() {
+      const btn = document.getElementById("mobileMenuBtn");
+      const menu = document.getElementById("mobileMenu");
+      btn.addEventListener("click", () => {
+        const isOpen = !menu.classList.contains("hidden");
+        menu.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!isOpen));
+      });
+      // Close after click
+      menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.add("hidden")));
+    }
+
+    // ====== Forms ======
+    const WEBHOOK_URL = "YOUR_WEBHOOK_URL_HERE"; // Replace with Make.com / Zapier / Apps Script / GoHighLevel inbound webhook
+
+    async function postWebhook(payload) {
+      // If user hasn't set a webhook URL, we still "succeed" locally for demo.
+      if (!WEBHOOK_URL || WEBHOOK_URL.includes("YOUR_WEBHOOK_URL_HERE")) return { ok: true, skipped: true };
+
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      return { ok: res.ok, status: res.status };
+    }
+
+    function setupOrderForm() {
+      const form = document.getElementById("orderForm");
+      const success = document.getElementById("orderSuccess");
+      const status = document.getElementById("orderStatus");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        status.textContent = (currentLang === "es") ? "Enviando..." : "Sending...";
+        status.className = "font-bold text-purple-800";
+
+        const fd = new FormData(form);
+        const file = fd.get("referenceImage");
+        const fileName = (file && file.name) ? file.name : "";
+
+        // Build payload (note: real file upload requires backend; here we log file name)
+        const payload = {
+          source: "RinconDeAmigurumis.com",
+          lang: currentLang,
+          currencyPreference: currentCurrency,
+          timestamp: new Date().toISOString(),
+          name: fd.get("name"),
+          email: fd.get("email"),
+          characterType: fd.get("characterType"),
+          colors: fd.get("colors"),
+          size: fd.get("size"),
+          idealDate: fd.get("idealDate"),
+          budget: fd.get("budget"),
+          message: fd.get("message"),
+          referenceImageFileName: fileName,
+        };
+
+        try {
+          const result = await postWebhook(payload);
+          success.classList.remove("hidden");
+          form.reset();
+          status.textContent = (currentLang === "es") ? "Enviado" : "Sent";
+          status.className = "font-bold text-green-700";
+        } catch (err) {
+          console.error(err);
+          status.textContent = (currentLang === "es") ? "Error" : "Error";
+          status.className = "font-bold text-red-700";
+          alert((currentLang === "es") ? "Hubo un problema al enviar. Intenta de nuevo." : "There was a problem sending. Please try again.");
+        }
+      });
+    }
+
+    function setupNewsletterForm() {
+      const form = document.getElementById("newsletterForm");
+      const success = document.getElementById("newsletterSuccess");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const payload = {
+          source: "RinconDeAmigurumis.com",
+          type: "newsletter_signup",
+          lang: currentLang,
+          timestamp: new Date().toISOString(),
+          email: fd.get("newsletterEmail"),
+        };
+
+        try {
+          await postWebhook(payload);
+          success.classList.remove("hidden");
+          form.reset();
+        } catch (err) {
+          console.error(err);
+          alert((currentLang === "es") ? "No se pudo registrar. Intenta de nuevo." : "Could not sign up. Please try again.");
+        }
+      });
+    }
+
+    // ====== Init ======
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("langES").addEventListener("click", () => { setLang("es"); renderGallery(); });
+    document.getElementById("langEN").addEventListener("click", () => { setLang("en"); renderGallery(); });
+
+    document.getElementById("curMXN").addEventListener("click", () => setCurrency("MXN"));
+    document.getElementById("curUSD").addEventListener("click", () => setCurrency("USD"));
+
+    setLang(currentLang);
+    setCurrency(currentCurrency);
+    renderGallery();
+    setupBlogFilters();
+    setupMobileMenu();
+    setupOrderForm();
+    setupNewsletterForm();
+  </script>
+</body>
+</html>
